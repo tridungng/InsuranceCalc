@@ -1,0 +1,8 @@
+spring:
+  application:
+    name: InsuranceCalc
+  config:
+    import: classpath:mapping/region-mapping.yml
+
+server:
+  port: 8080
