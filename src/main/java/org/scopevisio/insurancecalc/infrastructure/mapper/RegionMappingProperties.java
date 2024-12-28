@@ -32,6 +32,7 @@ public record RegionMappingProperties(
         if (factor.isNaN()) {
             throw new IllegalArgumentException("No factor found for region: " + region.name());
         }
+
         return factor;
     }
 }
