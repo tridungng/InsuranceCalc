@@ -13,7 +13,7 @@ spring:
       path: /h2-console
 
   datasource:
-    url: jdbc:h2:mem:insurance;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=false
+    url: jdbc:h2:file:~/insurance;AUTO_SERVER=TRUE
     driverClassName: org.h2.Driver
     username: sa
     password:

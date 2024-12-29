@@ -1,7 +1,7 @@
 region-mapping:
   region-factors:
     BADEN_WUERTTEMBERG: 1.2
-    BAYERN: -1.1
+    BAYERN: 1.1
     BERLIN: 1.5
     BRANDENBURG: 1.0
     BREMEN: 1.3
