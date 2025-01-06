@@ -1,0 +1,18 @@
+mileage-mapping:
+  ranges:
+    - range:
+        min: 0
+        max: 5000
+        factor: 0.5
+
+    - range:
+        min: 5001
+        max: 10000
+        factor: 1.0
+    - range:
+        min: 10001
+        max: 20000
+        factor: 1.5
+    - range:
+        min: 20001
+        factor: 2.0
