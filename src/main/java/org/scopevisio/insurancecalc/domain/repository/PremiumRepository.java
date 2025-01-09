@@ -5,7 +5,7 @@ import org.scopevisio.insurancecalc.domain.model.Premium;
 import java.util.List;
 import java.util.Optional;
 
-public interface InsurancePremiumRepository {
+public interface PremiumRepository {
     //return ID
     String save(Premium premium);
 
