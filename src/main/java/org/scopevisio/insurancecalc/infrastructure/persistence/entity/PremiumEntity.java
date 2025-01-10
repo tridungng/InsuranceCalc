@@ -1,16 +1,34 @@
 package org.scopevisio.insurancecalc.infrastructure.persistence.entity;
 
 import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Getter;
-import lombok.Setter;
+import lombok.NoArgsConstructor;
 
-@Setter
-@Getter
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+import java.util.UUID;
+
 @Entity
+@Table(name = "premiums")
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
+@Getter
 public class PremiumEntity {
+
     @Id
-    @GeneratedValue(strategy = GenerationType.SEQUENCE)
-    @Column(nullable = false)
-    private Long id;
+    private UUID id;
+
+    private Integer mileage;
+
+    private String vehicleType;
+
+    private String postcode;
+
+    private BigDecimal amount;
+
+    private LocalDateTime calculatedAt;
 
 }
