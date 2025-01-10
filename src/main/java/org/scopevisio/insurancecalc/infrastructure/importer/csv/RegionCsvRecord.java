@@ -1,4 +1,4 @@
-package org.scopevisio.insurancecalc.infrastructure.csv;
+package org.scopevisio.insurancecalc.infrastructure.importer.csv;
 
 import com.opencsv.bean.CsvBindByName;
 
