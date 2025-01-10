@@ -6,6 +6,8 @@ import java.util.List;
 import java.util.Optional;
 
 public interface PostcodeStateRepository {
+
     void saveAll(List<PostcodeState> postcodeStateList);
+
     Optional<String> findStateByPostcode(String postcode);
 }
