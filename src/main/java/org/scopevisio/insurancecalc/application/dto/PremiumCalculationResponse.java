@@ -6,10 +6,6 @@ import java.util.UUID;
 
 public record PremiumCalculationResponse(
         UUID id,
-        int annualMileage,
-        String vehicleType,
-        String postcode,
         BigDecimal amount,
         LocalDateTime calculatedAt) {
-
 }
