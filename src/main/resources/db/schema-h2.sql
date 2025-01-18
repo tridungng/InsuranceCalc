@@ -1,8 +1,9 @@
 CREATE TABLE IF NOT EXISTS regions (
-    postcode VARCHAR(10) PRIMARY KEY,
+    id BIGINT PRIMARY KEY,
+    postcode VARCHAR(10) NOT NULL,
     state VARCHAR(100) NOT NULL,
     country VARCHAR(100) NOT NULL,
     city VARCHAR(100),
     district VARCHAR(100),
-    region_factor DOUBLE NOT NULL
-    );
+    test123 VARCHAR(100)
+);
