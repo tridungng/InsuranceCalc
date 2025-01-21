@@ -15,7 +15,7 @@ public class MileageFactorService {
 
     private final MileageRangePort mileageRangePort;
 
-    public BigDecimal calculateFactor(AnnualMileage mileage) {
+    public double calculateFactor(AnnualMileage mileage) {
         return mileageRangePort.getMileageRanges().stream()
                 .filter(r -> r.contains(mileage.value()))
                 .findFirst()
