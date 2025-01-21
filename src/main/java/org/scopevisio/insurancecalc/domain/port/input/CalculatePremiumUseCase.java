@@ -6,5 +6,6 @@ import org.scopevisio.insurancecalc.domain.model.VehicleType;
 
 public interface CalculatePremiumUseCase {
 
-    Premium calculatePremium(AnnualMileage mileage, VehicleType vehicleType, String postalCode);
+    Premium calculateAndSavePremium(AnnualMileage mileage, VehicleType vehicleType, String postalCode);
+
 }

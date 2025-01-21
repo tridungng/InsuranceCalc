@@ -4,6 +4,8 @@ import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 
+import org.scopevisio.insurancecalc.domain.model.GermanRegion;
+import org.scopevisio.insurancecalc.domain.port.RegionMappingPort;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.validation.annotation.Validated;
 
@@ -15,7 +17,7 @@ import java.util.Map;
 public record RegionMappingProperties(
         @NotEmpty(message = "Region factors mapping must not be empty")
         Map<GermanRegion, @NotNull @Positive(message = "Factor must be positive") Double> regionFactors
-) {
+) implements RegionMappingPort {
 
     public RegionMappingProperties {
         if (regionFactors == null) {
@@ -29,6 +31,17 @@ public record RegionMappingProperties(
 
     public double getFactorForRegion(GermanRegion region) {
         Double factor = regionFactors.get(region);
+        if (factor.isNaN()) {
+            throw new IllegalArgumentException("No factor found for region: " + region.name());
+        }
+
+        return factor;
+    }
+
+    @Override
+    public <T extends Enum<T>> double getFactorForRegion(T region) {
+        Double factor = regionFactors.get(region);
+
         if (factor.isNaN()) {
             throw new IllegalArgumentException("No factor found for region: " + region.name());
         }
