@@ -26,7 +26,7 @@ public class PremiumCalculationService implements CalculatePremiumUseCase {
         var state = postcodeStateService.findStateByPostcode(postcode)
                 .orElseThrow(() -> new RuntimeException("Postcode not found"));
         var mileageFactor = BigDecimal.valueOf(mileageFactorService.calculateFactor(mileage));
-        var stateFactor = BigDecimal.valueOf(regionMappingPort.getFactorForRegion(GermanRegion.valueOf(state)));
+        var stateFactor = BigDecimal.valueOf(regionMappingPort.getFactorForRegion(GermanRegion.fromDisplayName(state)));
         var vehicleFactor = BigDecimal.valueOf(vehicleType.getFactor());
 
         var amount = BASE_PREMIUM.multiply(mileageFactor).multiply(stateFactor).multiply(vehicleFactor);

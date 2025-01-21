@@ -2,6 +2,8 @@ package org.scopevisio.insurancecalc.domain.model;
 
 import lombok.Getter;
 
+import java.util.Arrays;
+
 @Getter
 public enum GermanRegion {
     BADEN_WUERTTEMBERG("Baden-Württemberg"),
@@ -26,6 +28,13 @@ public enum GermanRegion {
 
     GermanRegion(String displayName) {
         this.displayName = displayName;
+    }
+
+    public static GermanRegion fromDisplayName(String displayName) {
+        return Arrays.stream(GermanRegion.values())
+                .filter(region -> region.getDisplayName().equals(displayName))
+                .findFirst()
+                .orElseThrow(() -> new IllegalArgumentException("Unknown region: " + displayName));
     }
 
 }

@@ -14,6 +14,7 @@ public class PersistencePremiumMapper {
                 .id(premium.id())
                 .mileage(premium.mileage().value())
                 .postcode(premium.postcode())
+                .amount(premium.amount())
                 .vehicleType(premium.vehicleType().name())
                 .calculatedAt(premium.calculatedAt())
                 .build();
