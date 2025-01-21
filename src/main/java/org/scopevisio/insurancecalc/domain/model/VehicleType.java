@@ -11,4 +11,9 @@ public enum VehicleType {
     VehicleType(double factor) {
         this.factor = factor;
     }
+
+    public double getFactor() {
+        return factor;
+    }
+
 }

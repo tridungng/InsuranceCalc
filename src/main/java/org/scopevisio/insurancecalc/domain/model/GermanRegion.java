@@ -1,4 +1,4 @@
-package org.scopevisio.insurancecalc.infrastructure.mapper;
+package org.scopevisio.insurancecalc.domain.model;
 
 import lombok.Getter;
 

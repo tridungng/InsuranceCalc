@@ -27,8 +27,8 @@ public record Premium(
             calculatedAt = LocalDateTime.now();
         }
     }
-
-    public static Premium of(AnnualMileage mileage, VehicleType vehicleType, String postcode, BigDecimal amount) {
-        return new Premium(UUID.randomUUID(), mileage, vehicleType, postcode, amount, LocalDateTime.now());
-    }
+//
+//    public static Premium of(AnnualMileage mileage, VehicleType vehicleType, String postcode, double amount) {
+//        return new Premium(UUID.randomUUID(), mileage, vehicleType, postcode, amount, LocalDateTime.now());
+//    }
 }
