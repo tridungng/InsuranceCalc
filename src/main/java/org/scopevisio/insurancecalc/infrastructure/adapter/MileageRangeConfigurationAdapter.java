@@ -18,7 +18,7 @@ public class MileageRangeConfigurationAdapter implements MileageRangePort {
     @Override
     public List<MileageRange> getMileageRanges() {
         return yamlProperties.getRanges().stream()
-                .map(r -> new MileageRange(r.getMax(), BigDecimal.valueOf(r.getFactor())))
+                .map(r -> new MileageRange(r.getMax(), r.getFactor()))
                 .toList();
     }
 }

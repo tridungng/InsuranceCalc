@@ -23,9 +23,9 @@ public class PersistenceAdapter implements PremiumRepository, PostcodeStateRepos
     private final PersistencePremiumMapper persistencePremiumMapper;
 
     @Override
-    public String save(Premium premium) {
+    public Premium save(Premium premium) {
         var entity = jpaPremiumRepository.save(persistencePremiumMapper.domToEntity(premium));
-        return entity.getId().toString();
+        return persistencePremiumMapper.entityToDom(entity);
     }
 
     @Override
