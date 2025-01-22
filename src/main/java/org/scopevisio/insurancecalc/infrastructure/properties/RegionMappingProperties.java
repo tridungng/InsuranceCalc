@@ -1,4 +1,4 @@
-package org.scopevisio.insurancecalc.infrastructure.mapper;
+package org.scopevisio.insurancecalc.infrastructure.properties;
 
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
@@ -40,9 +40,12 @@ public record RegionMappingProperties(
 
     @Override
     public <T extends Enum<T>> double getFactorForRegion(T region) {
-        Double factor = regionFactors.get(region);
+        if (!(region instanceof GermanRegion germanRegion)) {
+            throw new IllegalArgumentException("Region must be of type GermanRegion");
+        }
 
-        if (factor.isNaN()) {
+        Double factor = regionFactors.get(germanRegion);
+        if (factor == null || factor.isNaN()) {
             throw new IllegalArgumentException("No factor found for region: " + region.name());
         }
 

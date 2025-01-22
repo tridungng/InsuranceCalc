@@ -6,9 +6,8 @@ import org.springframework.context.annotation.Configuration;
 
 import java.util.List;
 
-@Configuration
-@ConfigurationProperties(prefix = "mileage-mapping")
 @Data
+@ConfigurationProperties(prefix = "mileage-mapping")
 public class MileageRangeFactorsYamlProperties {
     private List<MileageRange> ranges;
 
