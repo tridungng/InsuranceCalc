@@ -18,8 +18,8 @@ import java.util.stream.Collectors;
 
 @Component
 @RequiredArgsConstructor
-public class CliPremiumCalculationController {
-    private static final Logger LOG = LoggerFactory.getLogger(CliPremiumCalculationController.class);
+public class PremiumCliController {
+    private static final Logger LOG = LoggerFactory.getLogger(PremiumCliController.class);
 
     private final PremiumCalculationApplicationService premiumCalculationApplicationService;
 
