@@ -1,11 +1,11 @@
-package org.scopevisio.insurancecalc.infrastructure.importer.csv.model;
+package org.scopevisio.insurancecalc.infrastructure.importer.csv;
 
 import com.opencsv.bean.CsvToBeanBuilder;
 import lombok.RequiredArgsConstructor;
 import org.apache.commons.lang3.StringUtils;
 
 import org.scopevisio.insurancecalc.domain.repository.PostcodeStateRepository;
-import org.scopevisio.insurancecalc.infrastructure.importer.csv.RegionCsvRecord;
+import org.scopevisio.insurancecalc.infrastructure.importer.csv.model.RegionCsvRecord;
 import org.scopevisio.insurancecalc.infrastructure.persistence.mapper.PersistencePostcodeStateMapper;
 
 import org.scopevisio.insurancecalc.infrastructure.persistence.entity.PostcodeStateEntity;
