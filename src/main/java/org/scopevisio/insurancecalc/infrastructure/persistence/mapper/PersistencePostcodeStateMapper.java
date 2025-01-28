@@ -8,7 +8,7 @@ import org.springframework.stereotype.Component;
 public class PersistencePostcodeStateMapper {
 
     public PostcodeStateEntity domToEntity(PostcodeState postcodeState) {
-        return new PostcodeStateEntity(postcodeState.getPostcode(), postcodeState.getState());
+        return new PostcodeStateEntity(postcodeState.postcode(), postcodeState.state());
     }
 
     public PostcodeState entityToDom(PostcodeStateEntity entity) {
