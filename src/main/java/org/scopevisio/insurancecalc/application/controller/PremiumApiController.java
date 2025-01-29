@@ -16,6 +16,9 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+/**
+ * REST controller for handling premium calculation requests from third parties.
+ */
 @RestController
 @RequestMapping("/api/ext/v1/premiums")
 @Tag(name = "Premium Calculation API", description = "API for third-party premium calculations")
@@ -24,6 +27,12 @@ public class PremiumApiController {
 
     private final PremiumCalculationApplicationService premiumCalculationApplicationService;
 
+    /**
+     * Endpoint to calculate insurance premium.
+     *
+     * @param request the premium calculation request
+     * @return the calculated premium response
+     */
     @PostMapping("/calculate")
     @Operation(summary = "Calculate insurance premium")
     @ApiResponse(responseCode = "200", description = "Premium calculated successfully")

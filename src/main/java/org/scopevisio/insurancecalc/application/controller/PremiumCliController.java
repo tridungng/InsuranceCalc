@@ -16,6 +16,9 @@ import java.util.Arrays;
 import java.util.Scanner;
 import java.util.stream.Collectors;
 
+/**
+ * CLI controller for handling premium calculation requests.
+ */
 @Component
 @RequiredArgsConstructor
 public class PremiumCliController {

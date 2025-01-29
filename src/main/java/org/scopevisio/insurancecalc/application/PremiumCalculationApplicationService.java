@@ -9,6 +9,9 @@ import org.scopevisio.insurancecalc.domain.model.VehicleType;
 import org.scopevisio.insurancecalc.domain.port.input.CalculatePremiumUseCase;
 import org.springframework.stereotype.Service;
 
+/**
+ * Application-level service for handling premium calculation.
+ */
 @Service
 @RequiredArgsConstructor
 public class PremiumCalculationApplicationService {
