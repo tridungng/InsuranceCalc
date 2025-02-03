@@ -9,12 +9,22 @@ import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
 
+/**
+ * Service class for calculating mileage factors.
+ */
 @Service
 @RequiredArgsConstructor
 public class MileageFactorService {
 
     private final MileageRangePort mileageRangePort;
 
+    /**
+     * Calculates the factor based on the given annual mileage.
+     *
+     * @param mileage the annual mileage
+     * @return the calculated factor
+     * @throws IllegalStateException if no matching mileage range is found
+     */
     public double calculateFactor(AnnualMileage mileage) {
         return mileageRangePort.getMileageRanges().stream()
                 .filter(r -> r.contains(mileage.value()))

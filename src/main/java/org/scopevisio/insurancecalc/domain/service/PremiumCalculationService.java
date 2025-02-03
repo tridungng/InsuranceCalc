@@ -13,6 +13,9 @@ import org.springframework.stereotype.Service;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
+/**
+ * Service class for calculating and saving Premium entities.
+ */
 @Service
 @RequiredArgsConstructor
 public class PremiumCalculationService implements CalculatePremiumUseCase {
@@ -22,6 +25,16 @@ public class PremiumCalculationService implements CalculatePremiumUseCase {
     private final PostcodeStateService postcodeStateService;
     private final RegionMappingPort regionMappingPort;
 
+    /**
+     * Calculates and saves a Premium entity based on the given parameters.
+     *
+     * @param mileage the annual mileage
+     * @param vehicleType the type of the vehicle
+     * @param postcode the postcode to determine the state
+     * @return the saved Premium entity
+     *
+     * @throws RuntimeException if the postcode is not found
+     */
     public Premium calculateAndSavePremium(AnnualMileage mileage, VehicleType vehicleType, String postcode) {
         var state = postcodeStateService.findStateByPostcode(postcode)
                 .orElseThrow(() -> new RuntimeException("Postcode not found"));
